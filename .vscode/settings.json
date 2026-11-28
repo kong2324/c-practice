@@ -5,6 +5,8 @@
   "files.eol": "\n",
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 500,
 
   "editor.tabSize": 4,
   "editor.detectIndentation": false,
