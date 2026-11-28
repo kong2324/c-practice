@@ -1,5 +1,8 @@
 {
   // 按 F5 就会：先编译当前 .c 文件，再用 gdb 在终端里调试运行
+  // 注意：本项目必须从 C:\dev\c-practice 打开（这条路径里没有中文）。
+  //       gdb 通过管道接收 UTF-8 路径时会把中文路径认成 "No such file or directory"，
+  //       所以不要用 C:\Users\丁诚泽\Documents\GitHub\c-practice 这个带中文的路径直接调试。
   "version": "0.2.0",
   "configurations": [
     {

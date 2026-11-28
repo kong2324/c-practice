@@ -4,15 +4,20 @@
 换电脑或重装系统后，`git clone` 回来，配置（`.vscode/`）跟着仓库一起回来，打开就能写。
 
 - GitHub 仓库：`https://github.com/kong2324/c-practice`
-- 本地目录：`C:\Users\丁诚泽\Documents\GitHub\c-practice`
+- 本地目录：`C:\dev\c-practice`
 - 题库（题目+答案+易错点）：[docs/C语言练习题库-重刷版.md](docs/C语言练习题库-重刷版.md)
+
+> ⚠️ **一律用 `C:\dev\c-practice` 这个路径打开，不要用 `C:\Users\丁诚泽\Documents\GitHub\c-practice`。**
+> 后者带中文用户名，gdb 通过调试管道收到 UTF-8 路径时不转换编码，F5 会弹
+> `Unexpected GDB output from command "-environment-cd ...": No such file or directory`。
+> 两个路径是同一份文件（`C:\dev\c-practice` 是指过去的目录联接），写代码、`git` 提交完全等价。
 
 ---
 
 ## 一、打开就能写（三步）
 
 1. 打开 **VS Code**
-2. 菜单 **文件 → 打开文件夹**，选 `C:\Users\丁诚泽\Documents\GitHub\c-practice`
+2. 菜单 **文件 → 打开文件夹**，选 `C:\dev\c-practice`
 3. 在左侧 `practice/` 上右键 **新建文件**，比如 `19_reverse_array.c`，写完按 **F5**
 
 > 第一次打开时，右下角可能弹「是否信任此文件夹的作者」，点 **是（Trust）**。
@@ -111,8 +116,12 @@ git pull
 **7. 刚编译出来的 exe 运行不了，或被"Windows 安全中心"报有病毒/已被删除**
 → 自己写的程序被 Defender 的机器学习启发式误报，很常见（本项目模板就中过一次：`Program:Win32/Cayunamer.A!ml`，改几行代码重新编译就正常了）。
 处理：打开 **Windows 安全中心 → 病毒和威胁防护 → 保护历史记录** → 找到那条记录 → **操作 → 还原**，再 **允许在设备上**。
-如果反复出现，直接给这个文件夹加排除项：**病毒和威胁防护 → 管理设置 → 排除项 → 添加或删除排除项 → 添加排除项 → 文件夹**，选 `C:\Users\丁诚泽\Documents\GitHub\c-practice`。
+如果反复出现，直接给这个文件夹加排除项：**病毒和威胁防护 → 管理设置 → 排除项 → 添加或删除排除项 → 添加排除项 → 文件夹**，选 `C:\dev\c-practice`。
 （只排除自己的代码目录，别整盘排除。）
+
+**8. F5 弹窗 `Unable to start debugging. Unexpected GDB output from command "-environment-cd ..."`**
+→ 项目所在的路径里有中文（比如用户名 `丁诚泽`）。gdb 10.2 在 Windows 上不会转换调试管道里的 UTF-8 路径，中文目录一律被当成「不存在」。
+解决：把项目放在**纯英文路径**下再打开。本项目固定用 `C:\dev\c-practice`，换电脑 clone 时也请 clone 到类似 `C:\dev\c-practice` 这种没有中文的位置。
 
 ---
 
