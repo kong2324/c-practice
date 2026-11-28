@@ -24,5 +24,12 @@
   "code-runner.showExecutionMessage": false,
   "code-runner.executorMap": {
     "c": "cd \"$dir\"; if ($?) { gcc -g -Wall -Wextra -std=c11 -finput-charset=UTF-8 -fexec-charset=UTF-8 $fileName -o $fileNameWithoutExt.exe }; if ($?) { chcp 65001 > $null; & \".\\$fileNameWithoutExt.exe\" }"
-  }
+},
+"editor.suggestOnTriggerCharacters": false,
+"editor.quickSuggestions": {
+    
+    "other": "offWhenInlineCompletions",
+    "comments": "off",
+    "strings": "off"
+}
 }
