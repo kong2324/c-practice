@@ -1,0 +1,26 @@
+{
+  // 工作区设置：不影响你电脑上的其他项目
+  "files.encoding": "utf8",
+  "files.autoGuessEncoding": true,
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  "editor.tabSize": 4,
+  "editor.detectIndentation": false,
+  "editor.insertSpaces": true,
+  "editor.renderWhitespace": "boundary",
+  "editor.formatOnSave": false,
+
+  "C_Cpp.default.compilerPath": "C:\\TDM-GCC-64\\bin\\gcc.exe",
+  "C_Cpp.default.cStandard": "c11",
+  "C_Cpp.errorSquiggles": "enabled",
+
+  "code-runner.runInTerminal": true,
+  "code-runner.saveFileBeforeRun": true,
+  "code-runner.clearPreviousOutput": true,
+  "code-runner.showExecutionMessage": false,
+  "code-runner.executorMap": {
+    "c": "cd \"$dir\"; if ($?) { gcc -g -Wall -Wextra -std=c11 -finput-charset=UTF-8 -fexec-charset=UTF-8 $fileName -o $fileNameWithoutExt.exe }; if ($?) { chcp 65001 > $null; & \".\\$fileNameWithoutExt.exe\" }"
+  }
+}

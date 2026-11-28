@@ -1,0 +1,52 @@
+{
+  // 按 Ctrl+Shift+B 执行默认任务 = 编译当前打开的 .c 文件
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "编译当前文件",
+      "type": "shell",
+      "command": "gcc",
+      "args": [
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-std=c11",
+        "-finput-charset=UTF-8",
+        "-fexec-charset=UTF-8",
+        "-o",
+        "${fileDirname}\\${fileBasenameNoExtension}.exe",
+        "${file}"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true,
+        "focus": false
+      }
+    },
+    {
+      "label": "运行当前文件",
+      "type": "shell",
+      "command": "chcp 65001 >nul && \"${fileDirname}\\${fileBasenameNoExtension}.exe\"",
+      "dependsOn": "编译当前文件",
+      "problemMatcher": [],
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": ["/d", "/c"]
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true,
+        "focus": true
+      }
+    }
+  ]
+}
